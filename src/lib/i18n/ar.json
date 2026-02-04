@@ -1,0 +1,268 @@
+{
+  "common": {
+    "siteName": "مزاد سوريا للسيارات",
+    "siteTagline": "السوق الأول للمركبات في سوريا",
+    "language": "العربية",
+    "languageCode": "ar",
+    "switchLanguage": "English",
+    "search": "بحث",
+    "searchPlaceholder": "ابحث عن علامة تجارية، موديل...",
+    "login": "تسجيل الدخول",
+    "register": "إنشاء حساب",
+    "logout": "تسجيل الخروج",
+    "dashboard": "لوحة التحكم",
+    "profile": "الملف الشخصي",
+    "settings": "الإعدادات",
+    "loading": "جاري التحميل...",
+    "error": "حدث خطأ",
+    "success": "تم بنجاح",
+    "cancel": "إلغاء",
+    "confirm": "تأكيد",
+    "save": "حفظ",
+    "delete": "حذف",
+    "edit": "تعديل",
+    "view": "عرض",
+    "viewAll": "عرض الكل",
+    "back": "رجوع",
+    "next": "التالي",
+    "previous": "السابق",
+    "currency": "ل.س",
+    "currencyCode": "SYP"
+  },
+  "navigation": {
+    "home": "الرئيسية",
+    "vehicles": "المركبات",
+    "auctions": "المزادات",
+    "howItWorks": "كيف يعمل",
+    "sellYourCar": "بيع سيارتك",
+    "about": "من نحن",
+    "contact": "اتصل بنا",
+    "help": "المساعدة",
+    "categories": {
+      "all": "جميع المركبات",
+      "cars": "سيارات",
+      "trucks": "شاحنات",
+      "motorcycles": "دراجات نارية",
+      "commercial": "مركبات تجارية"
+    }
+  },
+  "hero": {
+    "title": "اعثر على سيارتك المثالية",
+    "subtitle": "مزادات شفافة، فحوصات موثوقة، ضمانات للمشتري",
+    "searchButton": "ابحث الآن",
+    "exploreButton": "استكشف المزادات",
+    "stats": {
+      "vehiclesSold": "مركبة تم بيعها",
+      "activeAuctions": "مزاد نشط",
+      "happyCustomers": "عميل سعيد",
+      "inspectionPoints": "نقطة فحص"
+    }
+  },
+  "vehicles": {
+    "title": "المركبات المتاحة",
+    "subtitle": "تصفح مخزوننا من المركبات المفحوصة",
+    "filters": "الفلاتر",
+    "clearFilters": "مسح الفلاتر",
+    "sortBy": "ترتيب حسب",
+    "resultsCount": "{{count}} نتيجة",
+    "noResults": "لا توجد نتائج",
+    "noResultsDescription": "جرب تغيير معايير البحث",
+    "sort": {
+      "relevance": "الأكثر صلة",
+      "priceAsc": "السعر: من الأقل",
+      "priceDesc": "السعر: من الأعلى",
+      "yearDesc": "السنة: الأحدث",
+      "yearAsc": "السنة: الأقدم",
+      "mileageAsc": "الكيلومترات: الأقل",
+      "endingSoon": "ينتهي قريباً"
+    },
+    "filters": {
+      "make": "العلامة التجارية",
+      "model": "الموديل",
+      "yearRange": "سنة الصنع",
+      "priceRange": "نطاق السعر",
+      "mileageRange": "الكيلومترات",
+      "fuelType": "نوع الوقود",
+      "transmission": "ناقل الحركة",
+      "bodyType": "نوع الهيكل",
+      "condition": "الحالة",
+      "fuel": {
+        "petrol": "بنزين",
+        "diesel": "ديزل",
+        "hybrid": "هجين",
+        "electric": "كهربائي"
+      },
+      "trans": {
+        "automatic": "أوتوماتيك",
+        "manual": "يدوي"
+      },
+      "body": {
+        "sedan": "سيدان",
+        "suv": "دفع رباعي",
+        "hatchback": "هاتشباك",
+        "coupe": "كوبيه",
+        "wagon": "ستيشن",
+        "pickup": "بيك أب",
+        "van": "فان"
+      }
+    },
+    "card": {
+      "currentBid": "المزايدة الحالية",
+      "fixedPrice": "سعر ثابت",
+      "bids": "مزايدة",
+      "endsIn": "ينتهي في",
+      "reserveMet": "تم بلوغ الحد الأدنى",
+      "reserveNotMet": "لم يتم بلوغ الحد الأدنى",
+      "placeBid": "قدم مزايدة",
+      "buyNow": "اشتري الآن",
+      "watchlist": "أضف للمفضلة"
+    }
+  },
+  "vehicleDetail": {
+    "overview": "نظرة عامة",
+    "specifications": "المواصفات",
+    "condition": "تقرير الحالة",
+    "photos": "الصور",
+    "bidding": "المزايدة",
+    "seller": "البائع",
+    "specs": {
+      "year": "سنة الصنع",
+      "mileage": "الكيلومترات",
+      "fuel": "الوقود",
+      "transmission": "ناقل الحركة",
+      "engine": "المحرك",
+      "power": "القوة",
+      "drivetrain": "نظام الدفع",
+      "color": "اللون",
+      "seats": "المقاعد",
+      "doors": "الأبواب",
+      "vin": "رقم الهيكل"
+    }
+  },
+  "auction": {
+    "title": "المزادات النشطة",
+    "subtitle": "مزايد على مركباتك المفضلة",
+    "timeRemaining": "الوقت المتبقي",
+    "currentBid": "المزايدة الحالية",
+    "yourBid": "مزايدتك",
+    "minimumBid": "الحد الأدنى للمزايدة",
+    "maxBid": "أقصى مزايدة تلقائية",
+    "maxBidHint": "سنزايد تلقائياً حتى هذا المبلغ",
+    "placeBid": "قدم مزايدة",
+    "bidPlaced": "تم تقديم المزايدة",
+    "outbid": "تم تجاوز مزايدتك",
+    "winning": "أنت في المقدمة",
+    "bidHistory": "سجل المزايدات",
+    "noBids": "لا توجد مزايدات بعد",
+    "endingSoon": "ينتهي قريباً",
+    "ended": "انتهى المزاد",
+    "extended": "تم تمديد المزاد",
+    "days": "يوم",
+    "hours": "ساعة",
+    "minutes": "دقيقة",
+    "seconds": "ثانية",
+    "reserveStatus": {
+      "met": "تم بلوغ الحد الأدنى",
+      "notMet": "لم يتم بلوغ الحد الأدنى"
+    }
+  },
+  "condition": {
+    "title": "تقرير الفحص",
+    "subtitle": "فحص شامل من 170 نقطة",
+    "overallGrade": "التقييم العام",
+    "grades": {
+      "excellent": "ممتاز",
+      "good": "جيد",
+      "fair": "مقبول",
+      "poor": "ضعيف"
+    },
+    "categories": {
+      "engine": "المحرك ونظام الدفع",
+      "brakes": "الفرامل",
+      "technology": "التقنية والمعدات",
+      "body": "الهيكل الخارجي",
+      "interior": "الداخلية"
+    },
+    "tires": {
+      "title": "حالة الإطارات",
+      "treadDepth": "عمق المداس",
+      "frontLeft": "أمامي يسار",
+      "frontRight": "أمامي يمين",
+      "rearLeft": "خلفي يسار",
+      "rearRight": "خلفي يمين"
+    },
+    "remarks": "ملاحظات الفحص",
+    "noRemarks": "لا توجد ملاحظات"
+  },
+  "auth": {
+    "loginTitle": "تسجيل الدخول",
+    "loginSubtitle": "سجل دخولك للمزايدة والشراء",
+    "registerTitle": "إنشاء حساب",
+    "registerSubtitle": "انضم إلى مجتمع مزاد سوريا للسيارات",
+    "email": "البريد الإلكتروني",
+    "password": "كلمة المرور",
+    "confirmPassword": "تأكيد كلمة المرور",
+    "firstName": "الاسم الأول",
+    "lastName": "الاسم الأخير",
+    "phone": "رقم الهاتف",
+    "nationalId": "الرقم الوطني",
+    "nationalIdOptional": "اختياري - للتحقق المحسن",
+    "rememberMe": "تذكرني",
+    "forgotPassword": "نسيت كلمة المرور؟",
+    "noAccount": "ليس لديك حساب؟",
+    "hasAccount": "لديك حساب بالفعل؟",
+    "termsAccept": "أوافق على",
+    "termsLink": "الشروط والأحكام",
+    "privacyLink": "سياسة الخصوصية"
+  },
+  "dashboard": {
+    "title": "لوحة التحكم",
+    "welcome": "مرحباً، {{name}}",
+    "overview": "نظرة عامة",
+    "activeBids": "المزايدات النشطة",
+    "wonAuctions": "المزادات الفائزة",
+    "watchlist": "المفضلة",
+    "myListings": "إعلاناتي",
+    "transactions": "المعاملات",
+    "payments": "المدفوعات",
+    "noBids": "لا توجد مزايدات نشطة",
+    "noWins": "لا توجد مزادات فائزة",
+    "noWatchlist": "المفضلة فارغة"
+  },
+  "seller": {
+    "sellYourCar": "بيع سيارتك",
+    "getStarted": "ابدأ الآن",
+    "howItWorks": "كيف تبيع معنا",
+    "steps": {
+      "submit": {
+        "title": "أرسل تفاصيل مركبتك",
+        "description": "أدخل معلومات المركبة وحمّل الصور"
+      },
+      "inspection": {
+        "title": "الفحص المهني",
+        "description": "نفحص مركبتك في 170 نقطة"
+      },
+      "auction": {
+        "title": "المزاد المباشر",
+        "description": "مركبتك تُعرض للمزايدة"
+      },
+      "payment": {
+        "title": "استلم الدفعة",
+        "description": "تحويل سريع لحسابك البنكي"
+      }
+    }
+  },
+  "footer": {
+    "about": "من نحن",
+    "aboutDesc": "مزاد سوريا للسيارات هو السوق الرائد للمركبات في سوريا، نوفر مزادات شفافة وفحوصات موثوقة.",
+    "quickLinks": "روابط سريعة",
+    "legal": "قانوني",
+    "terms": "الشروط والأحكام",
+    "privacy": "سياسة الخصوصية",
+    "cookies": "سياسة الكوكيز",
+    "contact": "اتصل بنا",
+    "address": "دمشق، سوريا",
+    "followUs": "تابعنا",
+    "copyright": "© {{year}} مزاد سوريا للسيارات. جميع الحقوق محفوظة."
+  }
+}

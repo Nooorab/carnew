@@ -1,0 +1,288 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================
+// USER & AUTHENTICATION
+// ============================================
+
+model User {
+  id                String   @id @default(uuid())
+  email             String   @unique
+  passwordHash      String   // bcrypt hashed, never plain text
+  name              String
+  phone             String?
+  role              String   @default("user") // user, seller, inspector, admin
+  verified          Boolean  @default(false)
+  verificationToken String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  // Relations
+  bids              Bid[]
+  wonAuctions       Auction[]      @relation("AuctionWinner")
+  watchlist         Watchlist[]
+  vehicles          Vehicle[]      @relation("VehicleSeller")
+  inspections       Inspection[]   @relation("InspectorInspections")
+  sessions          Session[]
+  notifications     Notification[]
+  
+  @@index([email])
+  @@index([role])
+}
+
+model Session {
+  id        String   @id @default(uuid())
+  userId    String
+  token     String   @unique
+  expiresAt DateTime
+  userAgent String?
+  ipAddress String?
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([token])
+  @@index([userId])
+}
+
+// ============================================
+// VEHICLE & INSPECTION
+// ============================================
+
+model Vehicle {
+  id              String   @id @default(uuid())
+  make            String
+  model           String
+  year            Int
+  vin             String   @unique
+  mileage         Int      // in kilometers
+  fuelType        String   // Petrol, Diesel, Electric, Hybrid, Plugin Hybrid
+  transmission    String   // Automatic, Manual
+  power           String   // e.g., "340 hp"
+  engineSize      String?  // e.g., "3.0L"
+  color           String
+  interiorColor   String?
+  doors           Int      @default(5)
+  seats           Int      @default(5)
+  driveType       String   @default("FWD") // FWD, RWD, AWD
+  bodyType        String   // SUV, Sedan, Hatchback, Wagon, etc.
+  regNumber       String?
+  firstRegDate    DateTime?
+  
+  // Status
+  status          String   @default("pending") // pending, inspected, listed, sold, cancelled
+  
+  // Seller info
+  sellerId        String?
+  sellerType      String   @default("private") // private, fleet, dealer
+  
+  // Images (JSON array of URLs)
+  images          String   @default("[]") // JSON array
+  
+  // Equipment (JSON array)
+  equipment       String   @default("[]") // JSON array
+  
+  // Facilities/Features (JSON array) - GPS, Sunroof, Leather, Parking Sensors, etc.
+  facilities      String   @default("[]") // JSON array
+  
+  // Service history (JSON array)
+  serviceHistory  String   @default("[]") // JSON array
+  previousOwners  Int      @default(1)
+  
+  // Battery health (for EVs and Hybrids)
+  batteryHealthPercentage Int?     // 0-100, null if not EV/Hybrid
+  batteryHealthNotes      String?  // Additional battery condition notes
+  
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  // Relations
+  seller          User?       @relation("VehicleSeller", fields: [sellerId], references: [id])
+  inspection      Inspection?
+  auction         Auction?
+  
+  @@index([vin])
+  @@index([status])
+  @@index([sellerId])
+}
+
+model Inspection {
+  id              String   @id @default(uuid())
+  vehicleId       String   @unique
+  inspectorId     String
+  
+  // Overall
+  overallScore    Int      // 0-100
+  status          String   @default("pending") // pending, in_progress, completed
+  
+  // Category results (JSON objects with status, score, notes)
+  engineGearbox   String   @default("{}") // JSON
+  brakes          String   @default("{}") // JSON
+  techEquipment   String   @default("{}") // JSON
+  body            String   @default("{}") // JSON
+  interior        String   @default("{}") // JSON
+  evBattery       String?  // JSON - only for electric/hybrid
+  
+  // Tire measurements (JSON array)
+  tires           String   @default("[]") // JSON
+  
+  // Remarks/defects (JSON array)
+  remarks         String   @default("[]") // JSON
+  
+  // Certification
+  certified       Boolean  @default(false)
+  certifiedPlus   Boolean  @default(false)
+  
+  inspectedAt     DateTime?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  // Relations
+  vehicle         Vehicle  @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+  inspector       User     @relation("InspectorInspections", fields: [inspectorId], references: [id])
+  
+  @@index([inspectorId])
+  @@index([status])
+}
+
+// ============================================
+// AUCTION & BIDDING
+// ============================================
+
+model Auction {
+  id              String   @id @default(uuid())
+  vehicleId       String   @unique
+  
+  // Pricing
+  startingPrice   Int
+  reservePrice    Int      // Hidden from bidders
+  currentBid      Int      @default(0)
+  bidCount        Int      @default(0)
+  
+  // Timing
+  startTime       DateTime
+  endTime         DateTime
+  
+  // Fees
+  mediationFee    Int      @default(15000)
+  
+  // Market comparison
+  dealershipPrice Int?     // Market price at dealership for comparison
+  
+  // Status badges (JSON array) - "New", "Trending", "Ending Soon", "Low Mileage"
+  statusBadges    String   @default("[]") // JSON array
+  
+  // Status
+  status          String   @default("scheduled") // scheduled, active, ended, sold, unsold, cancelled
+  reserveMet      Boolean  @default(false)
+  
+  // Winner
+  winnerId        String?
+  finalPrice      Int?
+  
+  // Location
+  location        String
+  
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  // Relations
+  vehicle         Vehicle  @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+  winner          User?    @relation("AuctionWinner", fields: [winnerId], references: [id])
+  bids            Bid[]
+  
+  @@index([status])
+  @@index([endTime])
+  @@index([winnerId])
+}
+
+model Bid {
+  id              String   @id @default(uuid())
+  auctionId       String
+  userId          String
+  amount          Int
+  isAutoBid       Boolean  @default(false)
+  maxBidAmount    Int?     // For auto-bidding
+  isWinning       Boolean  @default(false)
+  
+  createdAt       DateTime @default(now())
+  
+  // Relations
+  auction         Auction  @relation(fields: [auctionId], references: [id], onDelete: Cascade)
+  user            User     @relation(fields: [userId], references: [id])
+  
+  @@index([auctionId])
+  @@index([userId])
+  @@index([createdAt])
+}
+
+model Watchlist {
+  id              String   @id @default(uuid())
+  userId          String
+  auctionId       String
+  createdAt       DateTime @default(now())
+  
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@unique([userId, auctionId])
+  @@index([userId])
+}
+
+// ============================================
+// NOTIFICATIONS & ACTIVITY
+// ============================================
+
+model Notification {
+  id              String   @id @default(uuid())
+  userId          String
+  type            String   // bid_placed, bid_outbid, auction_won, auction_ending, etc.
+  title           String
+  message         String
+  data            String?  // JSON for additional data
+  read            Boolean  @default(false)
+  createdAt       DateTime @default(now())
+  
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@index([userId])
+  @@index([read])
+}
+
+// ============================================
+// FLEET / BUSINESS
+// ============================================
+
+model FleetCompany {
+  id              String   @id @default(uuid())
+  name            String
+  orgNumber       String   @unique
+  contactEmail    String
+  contactPhone    String
+  address         String
+  verified        Boolean  @default(false)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  members         FleetMember[]
+}
+
+model FleetMember {
+  id              String   @id @default(uuid())
+  fleetId         String
+  userId          String
+  role            String   @default("member") // admin, member
+  createdAt       DateTime @default(now())
+  
+  fleet           FleetCompany @relation(fields: [fleetId], references: [id], onDelete: Cascade)
+  
+  @@unique([fleetId, userId])
+}

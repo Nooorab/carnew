@@ -1,0 +1,268 @@
+{
+    "common": {
+        "siteName": "Syria Auto Auction",
+        "siteTagline": "Syria's Premier Vehicle Marketplace",
+        "language": "English",
+        "languageCode": "en",
+        "switchLanguage": "العربية",
+        "search": "Search",
+        "searchPlaceholder": "Search make, model...",
+        "login": "Login",
+        "register": "Register",
+        "logout": "Logout",
+        "dashboard": "Dashboard",
+        "profile": "Profile",
+        "settings": "Settings",
+        "loading": "Loading...",
+        "error": "An error occurred",
+        "success": "Success",
+        "cancel": "Cancel",
+        "confirm": "Confirm",
+        "save": "Save",
+        "delete": "Delete",
+        "edit": "Edit",
+        "view": "View",
+        "viewAll": "View All",
+        "back": "Back",
+        "next": "Next",
+        "previous": "Previous",
+        "currency": "SYP",
+        "currencyCode": "SYP"
+    },
+    "navigation": {
+        "home": "Home",
+        "vehicles": "Vehicles",
+        "auctions": "Auctions",
+        "howItWorks": "How It Works",
+        "sellYourCar": "Sell Your Car",
+        "about": "About",
+        "contact": "Contact",
+        "help": "Help",
+        "categories": {
+            "all": "All Vehicles",
+            "cars": "Cars",
+            "trucks": "Trucks",
+            "motorcycles": "Motorcycles",
+            "commercial": "Commercial"
+        }
+    },
+    "hero": {
+        "title": "Find Your Perfect Vehicle",
+        "subtitle": "Transparent auctions, trusted inspections, buyer protection guaranteed",
+        "searchButton": "Search Now",
+        "exploreButton": "Explore Auctions",
+        "stats": {
+            "vehiclesSold": "Vehicles Sold",
+            "activeAuctions": "Active Auctions",
+            "happyCustomers": "Happy Customers",
+            "inspectionPoints": "Inspection Points"
+        }
+    },
+    "vehicles": {
+        "title": "Available Vehicles",
+        "subtitle": "Browse our inventory of inspected vehicles",
+        "filters": "Filters",
+        "clearFilters": "Clear Filters",
+        "sortBy": "Sort by",
+        "resultsCount": "{{count}} results",
+        "noResults": "No results found",
+        "noResultsDescription": "Try adjusting your search criteria",
+        "sort": {
+            "relevance": "Most Relevant",
+            "priceAsc": "Price: Low to High",
+            "priceDesc": "Price: High to Low",
+            "yearDesc": "Year: Newest",
+            "yearAsc": "Year: Oldest",
+            "mileageAsc": "Mileage: Lowest",
+            "endingSoon": "Ending Soon"
+        },
+        "filters": {
+            "make": "Make",
+            "model": "Model",
+            "yearRange": "Year Range",
+            "priceRange": "Price Range",
+            "mileageRange": "Mileage Range",
+            "fuelType": "Fuel Type",
+            "transmission": "Transmission",
+            "bodyType": "Body Type",
+            "condition": "Condition",
+            "fuel": {
+                "petrol": "Petrol",
+                "diesel": "Diesel",
+                "hybrid": "Hybrid",
+                "electric": "Electric"
+            },
+            "trans": {
+                "automatic": "Automatic",
+                "manual": "Manual"
+            },
+            "body": {
+                "sedan": "Sedan",
+                "suv": "SUV",
+                "hatchback": "Hatchback",
+                "coupe": "Coupe",
+                "wagon": "Wagon",
+                "pickup": "Pickup",
+                "van": "Van"
+            }
+        },
+        "card": {
+            "currentBid": "Current Bid",
+            "fixedPrice": "Fixed Price",
+            "bids": "bids",
+            "endsIn": "Ends in",
+            "reserveMet": "Reserve Met",
+            "reserveNotMet": "Reserve Not Met",
+            "placeBid": "Place Bid",
+            "buyNow": "Buy Now",
+            "watchlist": "Add to Watchlist"
+        }
+    },
+    "vehicleDetail": {
+        "overview": "Overview",
+        "specifications": "Specifications",
+        "condition": "Condition Report",
+        "photos": "Photos",
+        "bidding": "Bidding",
+        "seller": "Seller",
+        "specs": {
+            "year": "Year",
+            "mileage": "Mileage",
+            "fuel": "Fuel",
+            "transmission": "Transmission",
+            "engine": "Engine",
+            "power": "Power",
+            "drivetrain": "Drivetrain",
+            "color": "Color",
+            "seats": "Seats",
+            "doors": "Doors",
+            "vin": "VIN"
+        }
+    },
+    "auction": {
+        "title": "Active Auctions",
+        "subtitle": "Bid on your favorite vehicles",
+        "timeRemaining": "Time Remaining",
+        "currentBid": "Current Bid",
+        "yourBid": "Your Bid",
+        "minimumBid": "Minimum Bid",
+        "maxBid": "Maximum Auto-Bid",
+        "maxBidHint": "We'll automatically bid up to this amount",
+        "placeBid": "Place Bid",
+        "bidPlaced": "Bid Placed",
+        "outbid": "You've been outbid",
+        "winning": "You're winning",
+        "bidHistory": "Bid History",
+        "noBids": "No bids yet",
+        "endingSoon": "Ending Soon",
+        "ended": "Auction Ended",
+        "extended": "Auction Extended",
+        "days": "days",
+        "hours": "hours",
+        "minutes": "minutes",
+        "seconds": "seconds",
+        "reserveStatus": {
+            "met": "Reserve Met",
+            "notMet": "Reserve Not Met"
+        }
+    },
+    "condition": {
+        "title": "Inspection Report",
+        "subtitle": "Comprehensive 170-point inspection",
+        "overallGrade": "Overall Grade",
+        "grades": {
+            "excellent": "Excellent",
+            "good": "Good",
+            "fair": "Fair",
+            "poor": "Poor"
+        },
+        "categories": {
+            "engine": "Engine & Powertrain",
+            "brakes": "Brakes",
+            "technology": "Technology & Equipment",
+            "body": "Bodywork",
+            "interior": "Interior"
+        },
+        "tires": {
+            "title": "Tire Condition",
+            "treadDepth": "Tread Depth",
+            "frontLeft": "Front Left",
+            "frontRight": "Front Right",
+            "rearLeft": "Rear Left",
+            "rearRight": "Rear Right"
+        },
+        "remarks": "Inspection Remarks",
+        "noRemarks": "No remarks"
+    },
+    "auth": {
+        "loginTitle": "Login",
+        "loginSubtitle": "Sign in to bid and buy",
+        "registerTitle": "Create Account",
+        "registerSubtitle": "Join the Syria Auto Auction community",
+        "email": "Email",
+        "password": "Password",
+        "confirmPassword": "Confirm Password",
+        "firstName": "First Name",
+        "lastName": "Last Name",
+        "phone": "Phone Number",
+        "nationalId": "National ID",
+        "nationalIdOptional": "Optional - for enhanced verification",
+        "rememberMe": "Remember me",
+        "forgotPassword": "Forgot password?",
+        "noAccount": "Don't have an account?",
+        "hasAccount": "Already have an account?",
+        "termsAccept": "I agree to the",
+        "termsLink": "Terms & Conditions",
+        "privacyLink": "Privacy Policy"
+    },
+    "dashboard": {
+        "title": "Dashboard",
+        "welcome": "Welcome, {{name}}",
+        "overview": "Overview",
+        "activeBids": "Active Bids",
+        "wonAuctions": "Won Auctions",
+        "watchlist": "Watchlist",
+        "myListings": "My Listings",
+        "transactions": "Transactions",
+        "payments": "Payments",
+        "noBids": "No active bids",
+        "noWins": "No won auctions",
+        "noWatchlist": "Watchlist is empty"
+    },
+    "seller": {
+        "sellYourCar": "Sell Your Car",
+        "getStarted": "Get Started",
+        "howItWorks": "How It Works",
+        "steps": {
+            "submit": {
+                "title": "Submit Your Vehicle",
+                "description": "Enter vehicle details and upload photos"
+            },
+            "inspection": {
+                "title": "Professional Inspection",
+                "description": "We inspect your vehicle at 170 points"
+            },
+            "auction": {
+                "title": "Live Auction",
+                "description": "Your vehicle goes live for bidding"
+            },
+            "payment": {
+                "title": "Get Paid",
+                "description": "Fast transfer to your bank account"
+            }
+        }
+    },
+    "footer": {
+        "about": "About Us",
+        "aboutDesc": "Syria Auto Auction is Syria's leading vehicle marketplace, providing transparent auctions and trusted inspections.",
+        "quickLinks": "Quick Links",
+        "legal": "Legal",
+        "terms": "Terms & Conditions",
+        "privacy": "Privacy Policy",
+        "cookies": "Cookie Policy",
+        "contact": "Contact Us",
+        "address": "Damascus, Syria",
+        "followUs": "Follow Us",
+        "copyright": "© {{year}} Syria Auto Auction. All rights reserved."
+    }
+}
